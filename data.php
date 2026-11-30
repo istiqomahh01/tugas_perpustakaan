@@ -87,6 +87,9 @@ $query = mysqli_query($koneksi, $sql);
 <body>
 
     <h2>Data Anggota</h2>
+    <a href="form_anggota.php" class="tombol" >
+        + Tambah Anggota
+    </a><br><br>
 
     <table>
         <tr>
@@ -117,16 +120,15 @@ $query = mysqli_query($koneksi, $sql);
             <td><?= htmlspecialchars($data['alamat']); ?></td>
 
             <td>
-                <a class="detail"
-                   href="detail_anggota.php?no_anggota=<?= urlencode($data['no_anggota']); ?>">
-                   Detail
+                <a class="edit"
+                   href="edit.php?no_anggota=<?= urlencode($data['no_anggota']); ?>">
+                   Edit
                 </a>
+                <form action="hapus_anggota.php" method="POST" style="display:inline;" onsubmit="return confirm('Yakin ingin menghapus data ini?');">
+                    <input type="hidden" name="no_anggota" value="<?= $data['no_anggota']; ?>">
+                    <button type="submit">Hapus</button> 
 
-                <a class="hapus"
-                   href="hapus_anggota.php?no_anggota=<?= urlencode($data['no_anggota']); ?>"
-                   onclick="return confirm('Yakin ingin menghapus data ini?')">
-                   Hapus
-                </a>
+                </form>
             </td>
         </tr>
 

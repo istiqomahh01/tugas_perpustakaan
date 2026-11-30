@@ -24,6 +24,9 @@ unset($_SESSION['errors']);
 
     <h2>FORM PENDAFTARAN ANGGOTA PERPUSTAKAAN</h2>
 
+    <a href="data.php">Lihat Data Anggota</a><br><br>
+
+
     <?php
     if ($pesan != "") {
         echo "<p>" . htmlspecialchars($pesan) . "</p>";
