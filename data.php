@@ -1,10 +1,10 @@
-
 <?php
 //NAMA      : ISTIQOMAH
 //NIM       : 250102046
 //KELAS     : TI-2B
 
 require_once "koneksi.php";
+require_once "auth.php";
 
 $sql = "SELECT * FROM anggota";
 $query = mysqli_query($koneksi, $sql);
@@ -90,6 +90,9 @@ $query = mysqli_query($koneksi, $sql);
     <a href="form_anggota.php" class="tombol" >
         + Tambah Anggota
     </a><br><br>
+    <form action="logout.php" method="POST" style="display:inline;" onsubmit="return confirm('Yakin ingin logout?');">
+        <button type="submit">Logout</button>
+    </form><br><br>
 
     <table>
         <tr>

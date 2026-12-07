@@ -4,6 +4,7 @@
 //KELAS     : TI-2B
 
 require_once "koneksi.php";
+require_once "auth.php";
 
 $no_anggota = $_GET['no_anggota'] ?? '';
 
